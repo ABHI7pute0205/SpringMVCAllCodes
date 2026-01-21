@@ -1,0 +1,102 @@
+Step -1 : 
+
+	tomcat start : it loads war project 
+		project name : SpringMvcFirst
+		create Context Path : /SpringMvcFirst
+		
+		1. Tomcat WebApplicationInitializer शोधतो
+			it internaly see : “कोण class WebApplicationInitializer implement करतोय का?”
+			
+			it finds : public class WebInitializer implements WebApplicationInitializer
+			
+		From here Spring MVC Start : 
+		
+		a. onStartup() method get call :  
+			@Override
+			public void onStartup(ServletContext servletContext)  this method call by the Tomcat 
+			
+	then Spring context get Created : 
+	AnnotationConfigWebApplicationContext context = new AnnotationConfigWebApplicationContext();
+	
+	5. Spring Config class get Register : 
+			context.register(WebConfig.class);
+			
+			Spring ला सांगतो:
+			“माझं configuration WebConfig मध्ये आहे”
+	
+	6. then Dispature Servelet get Created : 
+			DispatcherServlet dispatcherServlet = new DispatcherServlet(context);
+			
+			- this accepts URL 
+			- Controller find kar to
+			- view Jsp la Call Kar to 
+			
+	7. DispatcherServlet Tomcat मध्ये register होतो
+			servletContext.addServlet("dispatcher", dispatcherServlet);
+			registration.addMapping("/");
+			
+			- “सगळे requests (/) DispatcherServlet कडे पाठवा”
+			
+PArt -2 Browser URL hit :
+
+	1. http://localhost:7000/SpringMvcFirst/home
+	
+	2. Request Tomcat कडे जातो : /SpringMvcFirst/home
+	
+	3. Request DispatcherServlet कडे जातो   
+		registration.addMapping("/");
+		     सगळे URL DispatcherServlet handle करेल”
+		     
+	4.  DispatcherServlet Controller शोधतो : 
+				@Controller
+				public class HomeController {
+
+    				@RequestMapping("/")
+    				public String welcome() {
+        				return "Welcome";
+    			}
+	
+	5.  welcome() method execute होतो : 
+		public String welcome() {
+    		return "Welcome";
+		}
+	
+	ViewResolver काम सुरू करतो
+	WebConfig.java
+	
+	@Bean
+	public InternalResourceViewResolver viewResolver() {
+    	vr.setPrefix("/WEB-INF/views/");
+    	vr.setSuffix(".jsp");
+	}
+	
+	Spring Combined kar to : 
+	/WEB-INF/views/ + Welcome + .jsp
+	
+	
+	Final Path : 
+	/WEB-INF/views/Welcome.jsp
+	
+	
+	Welcome.jsp get Executed
+	
+___________________________________________________________
+	
+Tomcat
+  ↓
+WebInitializer
+  ↓
+DispatcherServlet
+  ↓
+Controller (/home)
+  ↓
+return "Welcome"
+  ↓
+ViewResolver
+  ↓
+Welcome.jsp
+  ↓
+Browser
+				
+		
+		
