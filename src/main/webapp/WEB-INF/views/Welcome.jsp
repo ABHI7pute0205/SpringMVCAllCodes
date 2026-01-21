@@ -9,9 +9,9 @@
 <body>
 <h1> Welcome to the Spring MVC</h1>
 
-<h1>Name is &nbsp; : ${n}</h1>
-<h1>Email is &nbsp; : ${e}</h1>
-<h1>Contact is &nbsp; : ${c}</h1>
+<h1>Name is &nbsp; : ${r.getName()}</h1>
+<h1>Email is &nbsp; : ${r.getEmail()}</h1>
+<h1>Contact is &nbsp; : ${r.getContact()}</h1>
 
 </form>
 

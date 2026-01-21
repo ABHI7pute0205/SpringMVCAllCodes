@@ -2,6 +2,7 @@ package org.mind.controller;
 
 import java.util.Map;
 
+import org.mind.model.RegisterModel;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,15 +23,9 @@ public class HomeController {
     }
 
     @PostMapping("/save")
-    public String acceptData(HttpServletRequest request, Map<String,String> map) {
+    public String acceptData(RegisterModel request, Map<String,RegisterModel> map) {
 
-        String name = request.getParameter("name");
-        String email = request.getParameter("email");
-        String contact = request.getParameter("contact");
-
-        map.put("n", name);
-        map.put("e", email);
-        map.put("c", contact);
+        map.put("r", request);
 
         return "Welcome";
     }
