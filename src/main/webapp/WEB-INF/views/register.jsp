@@ -7,7 +7,7 @@
 <title>Insert title here</title>
 </head>
 <body>
-
+<!-- action="save" ne form data controller kad jato  -->
 <form action="save" method="post">
     Name : <input type="text" name="name"><br><br>
     Email : <input type="email" name="email"><br><br>
