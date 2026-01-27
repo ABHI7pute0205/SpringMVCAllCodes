@@ -15,8 +15,8 @@ public class WebInitializer implements WebApplicationInitializer{
 
         AnnotationConfigWebApplicationContext context =
                 new AnnotationConfigWebApplicationContext();
-        context.register(WebConfig.class);
-
+        //context.register(WebConfig.class);
+        context.register(WebConfig.class, DbConfig.class);
         DispatcherServlet dispatcherServlet =
                 new DispatcherServlet(context);
 

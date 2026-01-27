@@ -1,32 +1,35 @@
 package org.mind.controller;
 
-import java.util.Map;
-
 import org.mind.model.RegisterModel;
+import org.mind.service.RegisterService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
-
-import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class HomeController {
 
-    @GetMapping("/")
+    @Autowired
+    private RegisterService registerService;
+
+    @RequestMapping("/")
     public String homePage() {
         return "index";
     }
 
-    @GetMapping("/reg")
+    @RequestMapping("/reg")
     public String registerPage() {
         return "register";
     }
 
-    @PostMapping("/save")
-    public String acceptData(RegisterModel request, Map<String,RegisterModel> map) {
+    @PostMapping("/save")   // 🔴 FIX (was /add)
+    public String acceptData(RegisterModel request, Model model) {
 
-        map.put("r", request);
+        registerService.add(request);
 
+        model.addAttribute("r", request); // 🔴 ADDED
         return "Welcome";
     }
 }

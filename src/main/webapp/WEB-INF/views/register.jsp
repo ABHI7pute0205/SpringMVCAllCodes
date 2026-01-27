@@ -8,12 +8,15 @@
 </head>
 <body>
 
-<form action="save" method="POST">
-<input type='text' name='name' value=''placeholder="Enter name"/><br/><br/>
-<input type='text' name='email' value=''placeholder="Enter email"/><br/><br/>
-<input type='text' name='contact' value='' placeholder="Enter Contact"/><br/><br/>
-<input type='submit' name='s' value='Register'/><br/><br/>
+<form action="save" method="post">
+    Name : <input type="text" name="name"><br><br>
+    Email : <input type="email" name="email"><br><br>
+    Salary : <input type="number" name="salary"><br><br>
+
+    <input type="submit" value="Register">
 </form>
+
+
 
 </body>
 </html>

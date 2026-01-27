@@ -7,12 +7,13 @@
 <title>Insert title here</title>
 </head>
 <body>
-<h1> Welcome to the Spring MVC</h1>
+<h1>Welcome to Spring MVC</h1>
 
-<h1>Name is &nbsp; : ${r.getName()}</h1>
-<h1>Email is &nbsp; : ${r.getEmail()}</h1>
-<h1>Contact is &nbsp; : ${r.getContact()}</h1>
+<h2>Name : ${r.name}</h2>
+<h2>Email : ${r.email}</h2>
+<h2>Salary : ${r.salary}</h2>
 
+<h4 style="color:red">Record Save SuccessFully...</h4>
 </form>
 
 </body>
